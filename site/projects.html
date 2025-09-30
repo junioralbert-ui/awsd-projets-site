@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html class="wide wow-animation" lang="fr">
+<head>
+    <title>Nos Projets</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Découvrez les projets de développement communautaire, de conservation et d'agriculture durable que nous mettons en œuvre.">
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+    
+    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Titillium+Web:400,600,700,900%7CRoboto:400%7CRubik:100,400,700">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/fonts.css"> 
+    <link rel="stylesheet" href="css/style.css"> 
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css"> 
+    
+    <style>
+        /* Définition de la police TITILLIUM WEB sur tout le corps du texte */
+        body, h1, h2, h3, h4, h5, h6, .rd-navbar-nav, .button {
+            font-family: 'Titillium Web', sans-serif !important; 
+        }
+
+        /* Définition de la couleur Vert Gazon pour uniformité */
+        :root {
+            --color-vert-gazon: #4CAF50; 
+            --color-vert-fonce: #388E3C;
+            --color-primary: #4CAF50; 
+            --color-bg-light: #f6f6f6;
+        }
+        
+        /* ---------------------------------------------------- */
+        /* CORRECTION CIBLÉE DU CARROUSEL HEADER PLEINE LARGEUR */
+        
+        /* 1. Forcer le conteneur section-fluid à prendre la pleine largeur (100% du viewport) */
+        .section-fluid {
+            width: 100vw !important;
+            padding: 0 !important; /* Annuler tout padding sur l'extérieur */
+            /* Décalage pour centrer la section de 100vw, annulant la marge naturelle de la page */
+            margin-left: calc(50% - 50vw); 
+        }
+
+        /* 2. Annuler le padding par défaut des éléments de slide pour le carrousel du header */
+        /* Ceci est la règle cruciale qui permet aux slides de se coller */
+        #header-slider.owl-carousel .owl-item {
+            padding: 0 !important; 
+            margin: 0 !important;
+        }
+        
+        /* 3. S'assurer que les images de fond (parallax-container) couvrent bien l'espace */
+        #header-slider .parallax-container {
+            width: 100%;
+            margin: 0;
+            /* La hauteur est déjà définie en ligne, c'est parfait. */
+        }
+        /* ---------------------------------------------------- */
+        
+        .ie-panel{display: none;background: #212121;padding: 10px 0;box-shadow: 3px 3px 5px 0 rgba(0,0,0,.3);clear: both;text-align:center;position: relative;z-index: 1;} 
+        html.ie-10 .ie-panel, html.lt-ie-10 .ie-panel {display: block;}
+
+        /* [HEADER] Bouton "Faire un don" */
+        .btn-don-pro {
+            border: 2px solid var(--color-vert-gazon); 
+            border-radius: 50px; 
+            font-weight: 600;
+            transition: all 0.4s ease;
+            white-space: nowrap; 
+            margin-left: 30px; 
+        }
+        .btn-don-pro:hover {
+            background-color: var(--color-vert-gazon) !important; 
+            border-color: var(--color-vert-fonce); 
+            color: #ffffff !important; 
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.5); 
+        }
+
+        /* [HEADER] Alignement de la Navbar */
+        .rd-navbar-main {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .rd-navbar-main-element {
+            flex-grow: 1; 
+            display: flex;
+            justify-content: flex-end; 
+            align-items: center;
+        }
+
+        /* [TITRES] Animation de ligne qui traverse le titre */
+        .decorated-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .decorated-title h3 {
+            display: inline-block;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            line-height: 1.2; 
+            background-color: #ffffff; 
+        }
+        .decorated-title:before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--color-vert-gazon);
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+        .bg-gray-1 .decorated-title h3 {
+            background-color: var(--color-bg-light); 
+        }
+          /* Correction Spécifique pour la section de couleur (Témoignages) */
+        .bg-primary .decorated-title h3 {
+             background-color: var(--color-primary) !important; 
+             color: #ffffff; 
+        }
+        .bg-primary .decorated-title:before {
+            background-color: rgba(255, 255, 255, 0.5); 
+        }
+
+        /* Style des cartes de projet */
+        .box-cause {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            /* NOUVEAU: Bordure transparente par défaut */
+            border: 2px solid transparent; 
+        }
+        .box-cause:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            /* NOUVEAU: Bordure verte au survol */
+            border-color: var(--color-vert-gazon); 
+        }
+        .box-cause-figure img {
+            width: 100%;
+            height: 250px; 
+            object-fit: cover;
+        }
+        .box-cause-title {
+            padding: 20px 20px 0;
+            flex-grow: 1;
+        }
+        
+        /* Style pour la section Projets Récents */
+        .box-recent-project {
+            border-radius: 10px; overflow: hidden; background: #ffffff; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .box-recent-project-content {
+            padding: 30px;
+        }
+        .box-recent-project img {
+            width: 100%; height: 400px; object-fit: cover;
+        }
+
+        /* Style pour la nouvelle section Témoignages (Carrousel) */
+        .quote-classic {
+            position: relative;
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15); 
+            color: #ffffff;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .quote-classic::before {
+            content: "\201C"; 
+            font-size: 60px;
+            line-height: 1;
+            color: rgba(255, 255, 255, 0.7); 
+            display: block;
+            margin-bottom: 10px;
+        }
+        .quote-classic .quote-text {
+            font-style: italic;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .quote-classic .quote-cite {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Style spécifique pour les éléments du carrousel des témoignages */
+        /* Conserve le padding pour l'espacement des cartes de témoignages */
+        .testimonials-carousel .owl-item {
+            padding: 0 10px; 
+        }
+
+        /* Contrôles du Carrousel (Navigation) */
+        .testimonials-carousel.owl-carousel {
+            position: relative;
+        }
+        .testimonials-carousel.owl-carousel .owl-nav button {
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+            width: 40px; height: 40px; line-height: 40px;
+            border-radius: 50%;
+            position: absolute; top: 50%;
+            transform: translateY(-50%);
+            transition: background 0.3s ease;
+            font-size: 20px;
+        }
+        .testimonials-carousel.owl-carousel .owl-nav button.owl-prev { left: -50px; }
+        .testimonials-carousel.owl-carousel .owl-nav button.owl-next { right: -50px; }
+        .testimonials-carousel.owl-carousel .owl-nav button:hover { background: var(--color-vert-fonce) !important; }
+        @media (max-width: 991px) {
+            .testimonials-carousel.owl-carousel .owl-nav button.owl-prev { left: 0; }
+            .testimonials-carousel.owl-carousel .owl-nav button.owl-next { right: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ie-panel"><a href="http://windows.microsoft.com/en-US/internet-explorer/"><img src="images/ie8-panel/warning_bar_0000_us.jpg" height="42" width="820" alt="Votre navigateur est obsolète. Mettez-le à jour gratuitement pour une meilleure expérience."></a></div>
+    <div class="preloader">
+        <div class="preloader-body">
+            <div class="cssload-container">
+                <div class="cssload-speeding-wheel"></div>
+            </div>
+            <p>Chargement...</p>
+        </div>
+    </div>
+    <div class="page">
+        <header class="section page-header">
+            <div class="rd-navbar-wrap">
+                <nav class="rd-navbar rd-navbar-classic" data-layout="rd-navbar-fixed" data-sm-layout="rd-navbar-fixed"
+                    data-md-layout="rd-navbar-fixed" data-md-device-layout="rd-navbar-fixed"
+                    data-lg-layout="rd-navbar-static" data-lg-device-layout="rd-navbar-static"
+                    data-xl-layout="rd-navbar-static" data-xl-device-layout="rd-navbar-static"
+                    data-xxl-layout="rd-navbar-static" data-xxl-device-layout="rd-navbar-static"
+                    data-lg-stick-up-offset="46px" data-xl-stick-up-offset="46px" data-xxl-stick-up-offset="46px"
+                    data-lg-stick-up="true" data-xl-stick-up="true" data-xxl-stick-up="true">
+                    <div class="rd-navbar-main-outer">
+                        <div class="rd-navbar-main">
+                            <div class="rd-navbar-panel wow fadeInDown">
+                                <button class="rd-navbar-toggle" data-rd-navbar-toggle=".rd-navbar-nav-wrap"><span></span></button>
+                                <div class="rd-navbar-brand">
+                                    <a href="index.html">
+                                        <img class="brand-logo-light" src="images/" alt="Logo AWSD" width="207" height="51"/>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="rd-navbar-main-element">
+                                <div class="rd-navbar-nav-wrap">
+                                    <ul class="rd-navbar-nav wow fadeIn">
+                                        <li class="rd-nav-item"><a class="rd-nav-link" href="index.html">Accueil</a></li>
+                                        <li class="rd-nav-item"><a class="rd-nav-link" href="about-us.html">À propos</a></li>
+                                        <li class="rd-nav-item active"><a class="rd-nav-link" href="projects.html">Nos Projets</a></li>
+                                        <li class="rd-nav-item"><a class="rd-nav-link" href="contacts.html">Contacts</a></li>
+                                    </ul>
+                                </div>
+                                <a class="button button-primary button-sm btn-don-pro d-none d-lg-block wow fadeInRight" href="#">Faire un don</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <section class="section section-fluid">
+            <div class="owl-carousel" id="header-slider">
+                <div class="parallax-container" style="background-image: url('images/3.jpg'); height: 500px; background-size: cover; background-position: center;">
+                    <div class="parallax-content breadcrumbs-custom context-dark">
+                        <div class="container wow fadeIn">
+                            <h2 class="breadcrumbs-custom-title">Nos Projets</h2>
+                            <ul class="breadcrumbs-custom-path">
+                                <li><a href="index.html">Accueil</a></li>
+                                <li class="active">Nos Projets</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="parallax-container" style="background-image: url('images/2.jpg'); height: 500px; background-size: cover; background-position: center;">
+                    <div class="parallax-content breadcrumbs-custom context-dark">
+                        <div class="container wow fadeIn">
+                            <h2 class="breadcrumbs-custom-title">Des Actions Concrètes</h2>
+                            <ul class="breadcrumbs-custom-path">
+                                <li><a href="index.html">Accueil</a></li>
+                                <li class="active">Nos Projets</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="parallax-container" style="background-image: url('images/banner-slide-3.jpg'); height: 500px; background-size: cover; background-position: center;">
+                    <div class="parallax-content breadcrumbs-custom context-dark">
+                        <div class="container wow fadeIn">
+                            <h2 class="breadcrumbs-custom-title">Impactons le Développement</h2>
+                            <ul class="breadcrumbs-custom-path">
+                                <li><a href="index.html">Accueil</a></li>
+                                <li class="active">Nos Projets</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-lg bg-default">
+            <div class="container">
+                <div class="decorated-title wow fadeInDown">
+                    <h3 class="text-uppercase">Projets Mis en Lumière</h3>
+                </div>
+                
+                <div class="row justify-content-center row-50 wow fadeIn">
+                    <div class="col-lg-10 col-xl-8 text-center">
+                        <p class="big">Nous mettons en œuvre des projets concrets pour résoudre les défis environnementaux, sociaux et économiques, en ligne avec les objectifs de développement durable. **Cliquez sur un projet pour en savoir plus !**</p>
+                    </div>
+                </div>
+                
+                <div class="row row-50 row-md-60 row-xl-80 justify-content-center mt-5">
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                        <article class="box-cause">
+                            <div class="box-cause-figure"><img src="images/3.jpg" alt="Illustration de Développement Communautaire" width="370" height="250"/>
+                            </div>
+                            <h4 class="box-cause-title"><a href="project-details-1.html">Développement Communautaire</a></h4>
+                            <p> Renforcer les capacités locales et promouvoir une participation active pour un développement durable et inclusif.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <article class="box-cause">
+                            <div class="box-cause-figure"><img src="images/3.jpg" alt="Illustration de Méthode de conservation par séchage" width="370" height="250"/>
+                            </div>
+                            <h4 class="box-cause-title"><a href="project-details-2.html">Conservation par Séchage</a></h4>
+                            <p>Introduire des techniques de séchage pour conserver les récoltes, réduire les pertes et assurer la sécurité alimentaire.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                        <article class="box-cause">
+                            <div class="box-cause-figure"><img src="images/3.jpg" alt="Illustration de Production des engrais bio" width="370" height="250"/>
+                            </div>
+                            <h4 class="box-cause-title"><a href="project-details-3.html">Production d'Engrais Bio</a></h4>
+                            <p>Promouvoir une agriculture saine et durable à travers la production et l'utilisation d'engrais biologiques.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-lg bg-gray-1">
+            <div class="container">
+                <div class="decorated-title wow fadeInDown">
+                    <h3 class="text-uppercase">Notre Dernière Réalisation Majeure</h3>
+                </div>
+                <div class="row row-50 align-items-center">
+                    <div class="col-lg-7 wow fadeInLeft">
+                        <div class="box-recent-project">
+                            <img src="images/4a.jpg" alt="Projet de Forage d'Eau" width="700" height="400"/>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 wow fadeInRight">
+                        <div class="box-recent-project-content">
+                            <h3>Forage et Accès à l'Eau Potable</h3>
+                            <p class="big">Le projet "Vie et Santé" a permis l'installation de 5 nouveaux forages équipés de pompes manuelles dans les zones rurales isolées, garantissant l'accès à l'eau potable pour plus de 12 000 habitants.</p>
+                            <ul class="list-marked">
+                                <li>Réduction des maladies hydriques de 40%</li>
+                                <li>Allègement des tâches des femmes et des enfants</li>
+                                <li>Formation de comités de gestion locale pour la maintenance</li>
+                            </ul>
+                            <a class="button button-primary button-lg mt-4" href="project-details-recent.html">Voir le Rapport Complet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-lg bg-primary context-dark">
+            <div class="container">
+                <div class="decorated-title wow fadeInDown">
+                    <h3 class="text-uppercase" style="background-color: var(--color-primary) !important;">Ce qu'ils disent de nos projets</h3>
+                </div>
+                
+                <div class="owl-carousel testimonials-carousel wow fadeIn" id="testimonials-slider">
+                    <div class="item">
+                        <blockquote class="quote-classic">
+                            <p class="quote-text"><span>Grâce à la formation en agriculture bio, j'ai pu augmenter ma production de 50%. Ma famille mange mieux et je vends mon surplus au marché. Un impact réel sur ma vie.</span></p>
+                            <p class="quote-cite">Aminata D., Bénéficiaire, Sénégal</p>
+                        </blockquote>
+                    </div>
+                    <div class="item">
+                        <blockquote class="quote-classic">
+                            <p class="quote-text"><span>Le forage que vous avez installé a changé le quotidien de tout notre village. Les enfants ne tombent plus malades et les femmes gagnent un temps précieux. Merci AWSD.</span></p>
+                            <p class="quote-cite">M. Koudou, Chef de village, Côte d'Ivoire</p>
+                        </blockquote>
+                    </div>
+                    <div class="item">
+                        <blockquote class="quote-classic">
+                            <p class="quote-text"><span>Notre partenariat sur le projet de conservation des semences est un franc succès. Leur approche communautaire est la clé d'un développement durable et respectueux.</span></p>
+                            <p class="quote-cite">Dr. El Hadji, Partenaire ONG, Mali</p>
+                        </blockquote>
+                    </div>
+                    <div class="item">
+                        <blockquote class="quote-classic">
+                            <p class="quote-text"><span>L'équipe d'AWSD est incroyablement dévouée. Leur aide à l'autonomisation des femmes a transformé la vie de nombreuses mères dans notre région.</span></p>
+                            <p class="quote-cite">Fatou B., Volontaire, Burkina Faso</p>
+                        </blockquote>
+                    </div>
+                    <div class="item">
+                        <blockquote class="quote-classic">
+                            <p class="quote-text"><span>Chaque don fait une différence visible. Je suis fier de soutenir cette organisation qui œuvre avec une telle transparence et efficacité sur le terrain.</span></p>
+                            <p class="quote-cite">Jean P., Donateur, France</p>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-lg bg-default">
+            <div class="container">
+                <div class="decorated-title wow fadeInDown">
+                    <h3 class="text-uppercase">Autres Initiatives en Cours</h3>
+                </div>
+                
+                <div class="row row-50 row-md-60 row-xl-80 justify-content-center mt-5">
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                        <article class="box-cause">
+                            <div class="box-cause-figure"><img src="images/4.jpg" alt="Illustration de l'accès à l'eau potable" width="370" height="250"/>
+                            </div>
+                            <h4 class="box-cause-title"><a href="project-details-4.html">Accès à l'Eau Potable</a></h4>
+                            <p>Installation de points d'eau et sensibilisation aux bonnes pratiques d'hygiène pour la santé publique.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <article class="box-cause">
+                            <div class="box-cause-figure"><img src="images/4.jpg" alt="Illustration d'un atelier de couture" width="370" height="250"/>
+                            </div>
+                            <h4 class="box-cause-title"><a href="project-details-5.html">Autonomisation des Femmes</a></h4>
+                            <p>Programmes de micro-crédit et formations professionnelles pour l'indépendance économique des femmes.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                        <article class="box-cause">
+                            <div class="box-cause-figure"><img src="images/4.jpg" alt="Illustration d'une campagne de reboisement" width="370" height="250"/>
+                            </div>
+                            <h4 class="box-cause-title"><a href="project-details-6.html">Campagne de Reboisement</a></h4>
+                            <p>Lutter contre la désertification et restaurer les écosystèmes locaux par des actions de plantation massives.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center text-center mt-5">
+                    <div class="col-lg-12 wow fadeInUp">
+                        <a class="button button-primary button-lg" href="all-projects.html">Voir Tous les Projets</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="section footer-minimal context-dark">
+            <div class="container wow-outer">
+                <div class="wow fadeIn">
+                    <div class="row row-50 row-lg-60">
+                        <div class="col-12">
+                            <a href="index.html">
+                                <img src="images/" alt="Logo AWSD" width="207" height="51"/>
+                            </a>
+                        </div>
+                        <div class="col-12">
+                            <ul class="footer-minimal-nav">
+                                <li><a href="about-us.html">À propos</a></li>
+                                <li><a href="projects.html">Nos Projets</a></li>
+                                <li><a href="contacts.html">Contacts</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-12">
+                            <ul class="social-list">
+                                <li><a class="icon icon-sm icon-circle icon-circle-md icon-bg-white fa-facebook" href="#" aria-label="Facebook"></a></li>
+                                <li><a class="icon icon-sm icon-circle icon-circle-md icon-bg-white fa-instagram" href="#" aria-label="Instagram"></a></li>
+                                <li><a class="icon icon-sm icon-circle icon-circle-md icon-bg-white fa-twitter" href="#" aria-label="Twitter"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="rights"><span>&copy;&nbsp;</span><span class="copyright-year"></span><span>&nbsp;</span><span>AWSD</span><span>.&nbsp;</span><span>Tous droits réservés.</span><span>&nbsp;</span><a href="http://www.awsd-afrique.org">www.awsd-afrique.org</a></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <div class="snackbars" id="form-output-global"></div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script src="js/core.min.js"></script>
+    <script src="js/script.js"></script> 
+    
+    <script>
+        // Initialisation de WOW.js pour les transitions de section
+        new WOW().init();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.jQuery) { 
+                
+                // 1. Initialisation du Carrousel du Header
+                $('#header-slider').owlCarousel({
+                    items: 1,
+                    loop: true,
+                    margin: 0,
+                    nav: false, // NAVIGATION DÉSACTIVÉE (pour enlever 'prev'/'next')
+                    dots: false,
+                    autoplay: true,
+                    autoplayTimeout: 5000,
+                    animateOut: 'fadeOut',
+                    animateIn: 'fadeIn'
+                });
+                
+                // 2. Initialisation du Carrousel de Témoignages
+                $('#testimonials-slider').owlCarousel({
+                    loop: true,
+                    margin: 30,
+                    nav: false,
+                    dots: true,
+                    autoplay: true,
+                    autoplayTimeout: 7000,
+                    responsive:{
+                        0:{
+                            items:1,
+                            nav: false 
+                        },
+                        768:{
+                            items:2
+                        },
+                        1200:{
+                            items:3
+                        }
+                    }
+                });
+
+            } else {
+                console.error("Erreur: jQuery n'a pas été chargé correctement. Le carousel ne peut pas s'initialiser.");
+            }
+        });
+    </script>
+</body>
+</html>

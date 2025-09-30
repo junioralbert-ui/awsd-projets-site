@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html class="wide wow-animation" lang="fr">
+<head>
+    <title>À propos - AWSD</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Découvrez AWSD : notre histoire, notre mission, notre vision et les valeurs qui guident nos actions pour le développement durable.">
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+    
+    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Titillium+Web:400,600,700,900%7CRoboto:400%7CRubik:100,400,700">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/fonts.css"> 
+    <link rel="stylesheet" href="css/style.css"> 
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css"> 
+    
+    <style>
+        /* Définition de la police TITILLIUM WEB sur tout le corps du texte */
+        body, h1, h2, h3, h4, h5, h6, .rd-navbar-nav, .button {
+            font-family: 'Titillium Web', sans-serif !important; 
+        }
+
+        /* Définition de la couleur Vert Gazon pour uniformité */
+        :root {
+            --color-vert-gazon: #4CAF50; 
+            --color-vert-fonce: #388E3C;
+            --color-primary: #4CAF50; 
+            --color-bg-light: #f6f6f6;
+        }
+
+        .ie-panel{display: none;background: #212121;padding: 10px 0;box-shadow: 3px 3px 5px 0 rgba(0,0,0,.3);clear: both;text-align:center;position: relative;z-index: 1;} 
+        html.ie-10 .ie-panel, html.lt-ie-10 .ie-panel {display: block;}
+
+        /* CORRECTION [HEADER] Bouton "Faire un don" (Bordures Arrondies Professionnelles) */
+        .btn-don-pro {
+            border: 2px solid var(--color-vert-gazon); 
+            border-radius: 50px; /* Bord arrondi appliqué ici */
+            font-weight: 600;
+            transition: all 0.4s ease;
+            white-space: nowrap; 
+            margin-left: 30px; 
+        }
+        .btn-don-pro:hover {
+            background-color: var(--color-vert-gazon) !important; 
+            border-color: var(--color-vert-fonce); 
+            color: #ffffff !important; 
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.5); 
+        }
+
+        /* CORRECTION [HEADER] Aligner les éléments de la navbar vers la gauche */
+        .rd-navbar-main {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+        }
+        /* Pousse la navigation et le bouton à droite (mais en alignant mieux la navigation) */
+        .rd-navbar-main-element {
+            flex-grow: 1; 
+            display: flex;
+            justify-content: flex-end; 
+            align-items: center;
+        }
+        /* Conteneur des liens de navigation pour aligner le bloc plus à gauche */
+        .rd-navbar-nav-wrap {
+            display: flex;
+            justify-content: flex-end;
+            /* Diminue la largeur max pour rapprocher les liens du logo */
+            max-width: 80%; 
+        }
+
+        /* CORRECTION [TITRES] Animation de ligne qui traverse le titre */
+        .decorated-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .decorated-title h3 {
+            display: inline-block;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            line-height: 1.2; 
+        }
+        .decorated-title:before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--color-vert-gazon);
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+        /* Assurer que le fond du titre "coupe" bien la ligne */
+        .decorated-title h3 {
+            background-color: #ffffff; 
+        }
+        .bg-gray-1 .decorated-title h3 {
+            background-color: var(--color-bg-light); 
+        }
+
+        /* [QUI SOMMES-NOUS] Images de différentes tailles et positionnement */
+        .qsn-image-container {
+            display: flex;
+            align-items: flex-end; 
+            height: 300px; 
+        }
+        .qsn-image-small, .qsn-image-medium, .qsn-image-large {
+            height: auto;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 10px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .qsn-image-small { width: 30%; height: 180px; }
+        .qsn-image-medium { width: 35%; height: 230px; margin-bottom: 20px; }
+        .qsn-image-large { width: 35%; height: 280px; }
+
+        /* [MISSION / DOMAINES] Carrousel : Effet non tangent et survol noir */
+        .box-image-slide-mission {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+        }
+        .box-image-slide-mission .overlay-hover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4); 
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 5;
+        }
+        .box-image-slide-mission:hover .overlay-hover {
+            opacity: 1;
+        }
+
+        /* [VISION / OBJECTIFS] Carte flottante et brillance */
+        .box-vision-card, .box-objective-card {
+             height: 100%;
+             padding: 30px;
+             border-radius: 15px;
+             background-color: #ffffff;
+             border: 2px solid transparent; 
+             transition: all 0.4s ease;
+             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .box-vision-card:hover, .box-objective-card:hover {
+             transform: translateY(-7px);
+             /* Effet de brillance vert professionnel */
+             box-shadow: 0 0 5px var(--color-vert-gazon), 0 15px 30px rgba(0,0,0,0.15); 
+             border-color: var(--color-vert-gazon);
+        }
+        /* Bouton découvrir plus / au survol */
+        .btn-decouvrir {
+            border-radius: 50px;
+            border: 1px solid var(--color-vert-fonce);
+            transition: all 0.3s ease;
+        }
+        .btn-decouvrir:hover {
+            background-color: var(--color-vert-gazon) !important;
+            color: white !important;
+            border-color: var(--color-vert-gazon);
+        }
+
+        /* [VALEURS] Correction du box flottant et de brillance (version alternative) */
+        .box-valeurs-float {
+            border-radius: 15px;
+            background-color: #ffffff;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.4s ease;
+            border: 2px solid var(--color-vert-gazon); 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            height: 100%; 
+        }
+        .box-valeurs-float:hover {
+            transform: translateY(-5px);
+            /* Changement de fond au survol pour les valeurs */
+            background-color: var(--color-vert-gazon); 
+            color: #ffffff;
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.4); 
+        }
+        /* Changement de couleur du texte et des icônes au survol des valeurs */
+        .box-valeurs-float:hover h4 a, .box-valeurs-float:hover p {
+            color: #ffffff;
+        }
+        .box-valeurs-float:hover .icon-primary {
+            color: #ffffff !important;
+        }
+        .box-valeurs-float:hover .box-icon-inner:before {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Styles pour les sections des objectifs (pour l'effet de carte) */
+        .box-icon-modern.box-card-objective {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .box-icon-modern.box-card-objective .box-icon-caption {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="ie-panel"><a href="http://windows.microsoft.com/en-US/internet-explorer/"><img src="images/ie8-panel/warning_bar_0000_us.jpg" height="42" width="820" alt="Votre navigateur est obsolète. Mettez-le à jour gratuitement pour une meilleure expérience."></a></div>
+    <div class="preloader">
+        <div class="preloader-body">
+            <div class="cssload-container">
+                <div class="cssload-speeding-wheel"></div>
+            </div>
+            <p>Chargement...</p>
+        </div>
+    </div>
+    <div class="page">
+        <header class="section page-header">
+            <div class="rd-navbar-wrap">
+                <nav class="rd-navbar rd-navbar-classic" data-layout="rd-navbar-fixed" data-sm-layout="rd-navbar-fixed"
+                    data-md-layout="rd-navbar-fixed" data-md-device-layout="rd-navbar-fixed"
+                    data-lg-layout="rd-navbar-static" data-lg-device-layout="rd-navbar-static"
+                    data-xl-layout="rd-navbar-static" data-xl-device-layout="rd-navbar-static"
+                    data-xxl-layout="rd-navbar-static" data-xxl-device-layout="rd-navbar-static"
+                    data-lg-stick-up-offset="46px" data-xl-stick-up-offset="46px" data-xxl-stick-up-offset="46px"
+                    data-lg-stick-up="true" data-xl-stick-up="true" data-xxl-stick-up="true">
+                    <div class="rd-navbar-main-outer">
+                        <div class="rd-navbar-main">
+                            <div class="rd-navbar-panel wow fadeInDown">
+                                <button class="rd-navbar-toggle" data-rd-navbar-toggle=".rd-navbar-nav-wrap"><span></span></button>
+                                <div class="rd-navbar-brand"><a href="index.html"><img class="brand-logo-light" src="images/" alt="Logo AWSD" width="207" height="51"/></a></div>
+                            </div>
+                            <div class="rd-navbar-main-element">
+                                <div class="rd-navbar-nav-wrap">
+                                    <ul class="rd-navbar-nav wow fadeIn">
+                                        <li class="rd-nav-item"><a class="rd-nav-link" href="index.html">Accueil</a></li>
+                                        <li class="rd-nav-item active"><a class="rd-nav-link" href="about-us.html">À propos</a></li>
+                                        <li class="rd-nav-item"><a class="rd-nav-link" href="projects.html">Nos Projets</a></li>
+                                        <li class="rd-nav-item"><a class="rd-nav-link" href="contacts.html">Contacts</a></li>
+                                    </ul>
+                                </div>
+                                <a class="button button-primary button-sm btn-don-pro d-none d-lg-block wow fadeInRight" href="#">Faire un don</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <section class="section section-fluid">
+            <div class="owl-carousel" id="header-slider">
+                 <div class="parallax-container" style="background-image: url('images/1.jpg'); height: 350px; background-size: cover;">
+                    <div class="parallax-content breadcrumbs-custom context-dark">
+                        <div class="container wow fadeIn">
+                            <h2 class="breadcrumbs-custom-title">Notre Histoire et Nos Engagements</h2>
+                        </div>
+                    </div>
+                </div>
+                 <div class="parallax-container" style="background-image: url('images/2.jpg'); height: 350px; background-size: cover;">
+                    <div class="parallax-content breadcrumbs-custom context-dark">
+                        <div class="container wow fadeIn">
+                            <h2 class="breadcrumbs-custom-title">Développement Durable, Notre Priorité</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="parallax-container" style="background-image: url('images/5.jpg'); height: 350px; background-size: cover;">
+                    <div class="parallax-content breadcrumbs-custom context-dark">
+                        <div class="container wow fadeIn">
+                            <h2 class="breadcrumbs-custom-title">Un Futur Juste et Équitable</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-lg bg-gray-1 bg-gray-1-decor">
+            <div class="container">
+                <div class="decorated-title wow fadeInDown">
+                    <h3 class="text-uppercase">Qui sommes-nous ?</h3>
+                </div>
+                
+                <div class="row row-50 align-items-center">
+                    
+                    <div class="col-lg-6 pr-xl-5 wow fadeInLeft">
+                        <div class="qsn-image-container">
+                            <img src="images/8 R.jpg" alt="Petit impact AWSD" class="qsn-image-small wow fadeInUp" data-wow-delay="0.1s">
+                            <img src="images/8 R.jpg" alt="Moyen impact AWSD" class="qsn-image-medium wow fadeInUp" data-wow-delay="0.2s">
+                            <img src="images/8 R.jpg" alt="Grand impact AWSD" class="qsn-image-large wow fadeInUp" data-wow-delay="0.3s">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 wow fadeInRight">
+                        <div class="owl-carousel" id="text-slider">
+                            <div class="box-text-slide">
+                                <h4 class="text-opacity-70">Transformer les attitudes pour un avenir durable.</h4>
+                                <p>Notre association a été créée avec l’objectif ambitieux de participer à la transformation des attitudes, habitudes et aptitudes humaines à l’échelle nationale et internationale, en se concentrant sur les **objectifs du développement durable**.</p>
+                                <p>Nous sommes une équipe passionnée et dévouée, composée de spécialistes et d'experts déterminés à apporter un changement positif dans les communautés que nous servons.</p>
+                            </div>
+                            <div class="box-text-slide">
+                                <h4 class="text-opacity-70">Agir localement, penser globalement.</h4>
+                                <p>Nous mettons en œuvre des projets concrets sur le terrain, en collaboration étroite avec les populations locales, afin d'assurer l'appropriation et la pérennité de nos actions.</p>
+                                <p>Notre approche est basée sur le renforcement des capacités et le transfert de savoir-faire pour garantir l'autonomie future de nos bénéficiaires.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-lg bg-default text-center">
+            <div class="container">
+                <div class="decorated-title wow fadeInDown">
+                    <h3 class="text-uppercase">Notre Vision</h3>
+                </div>
+                <div class="row justify-content-center row-50 wow fadeIn">
+                    <div class="col-md-10 col-lg-8">
+                        <p class="big">Notre vision est de fournir une **assistance de qualité**, un **transfert de compétences** et un **renforcement des capacités** par l'intermédiaire de spécialistes et d'experts en développement, afin de bâtir un monde plus juste et équitable.</p>
+                    </div>
+                </div>
+
+                <div class="row row-30 row-md-40 row-xl-60 justify-content-center mt-5">
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="box-vision-card">
+                             <div class="box-icon-inner"><span class="icon-xl linearicons-cloud-sync icon-primary"></span></div>
+                            <h4>Transfert de Compétences</h4>
+                            <p>Former et habiliter les acteurs locaux pour une gestion autonome de leurs projets de développement.</p>
+                            <a class="button button-sm btn-decouvrir button-rounded" href="#">Découvrir plus</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="box-vision-card">
+                            <div class="box-icon-inner"><span class="icon-xl linearicons-balance icon-primary"></span></div>
+                            <h4>Équité Sociale</h4>
+                            <p>Travailler à la réduction des inégalités et à l'accès équitable aux ressources pour tous.</p>
+                            <a class="button button-sm btn-decouvrir button-rounded" href="#">Découvrir plus</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="box-vision-card">
+                            <div class="box-icon-inner"><span class="icon-xl linearicons-leaf icon-primary"></span></div>
+                            <h4>Résilience Écologique</h4>
+                            <p>Soutenir des modèles de développement qui préservent l'environnement et luttent contre le changement climatique.</p>
+                            <a class="button button-sm btn-decouvrir button-rounded" href="#">Découvrir plus</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.4s">
+                         <div class="box-vision-card">
+                             <div class="box-icon-inner"><span class="icon-xl linearicons-users icon-primary"></span></div>
+                            <h4>Partenariat Fort</h4>
+                            <p>Créer des alliances durables avec les institutions pour maximiser l'impact de nos actions.</p>
+                            <a class="button button-sm btn-decouvrir button-rounded" href="#">Découvrir plus</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="box-vision-card">
+                             <div class="box-icon-inner"><span class="icon-xl linearicons-user-plus icon-primary"></span></div>
+                            <h4>Autonomisation</h4>
+                            <p>Assurer que chaque individu ait les moyens de devenir acteur de son propre développement.</p>
+                            <a class="button button-sm btn-decouvrir button-rounded" href="#">Découvrir plus</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="box-vision-card">
+                            <div class="box-icon-inner"><span class="icon-xl linearicons-flag icon-primary"></span></div>
+                            <h4>Leadership Régional</h4>
+                            <p>Être une référence en matière de développement durable et d'innovation en Afrique.</p>
+                            <a class="button button-sm btn-decouvrir button-rounded" href="#">Découvrir plus</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section section-lg bg-gray-1 text-center">
+            <div class="container">
+                <div class="decorated-title wow fadeInDown">
+                    <h3 class="text-uppercase">Notre Mission</h3>
+                </div>
+                <div class="row justify-content-center row-50 wow fadeIn">
+                    <div class="col-md-10 col-lg-8">
+                        <p class="big">Notre mission est de **promouvoir activement le développement durable** en mettant en œuvre des projets et des initiatives qui visent à résoudre les défis environnementaux, sociaux et économiques de manière concrète et mesurable.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 wow fadeInUp">
+                    <div class="owl-carousel" id="mission-slider">
+                        <div class="box-image-slide-mission">
+                            <img src="images/3.jpg" alt="Action Environnementale" width="970" height="350">
+                             <div class="overlay-hover"></div>
+                            <div class="box-caption-mission">
+                                <h4>Action Environnementale</h4>
+                                <p>Mettre en place des solutions écologiques et durables pour la gestion des ressources naturelles.</p>
+                            </div>
+                        </div>
+                        <div class="box-image-slide-mission">
+                            <img src="images/3.jpg" alt="Soutien Social" width="970" height="350">
+                            <div class="overlay-hover"></div>
+                            <div class="box-caption-mission">
+                                <h4>Soutien Social</h4>
+                                <p>Améliorer les conditions de vie par l'accès à l'éducation, la santé et l'autonomisation économique.</p>
+                            </div>
+                        </div>
+                        <div class="box-image-slide-mission">
+                            <img src="images/3.jpg" alt="Gouvernance et Paix" width="970" height="350">
+                             <div class="overlay-hover"></div>
+                            <div class="box-caption-mission">
+                                <h4>Gouvernance et Paix</h4>
+                                <p>Contribuer à une meilleure gouvernance et à la consolidation de la paix et de la stabilité régionale.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-lg bg-default">
+            <div class="container">
+                <div class="decorated-title wow fadeInDown">
+                    <h3 class="text-uppercase">Nos Objectifs</h3>
+                </div>
+                <div class="text-center mb-5 wow fadeIn">
+                    <h5>Objectif Global</h5>
+                    <p class="big">Contribuer à la création d'un monde plus juste, plus équitable et plus durable pour tous.</p>
+                    <h5 class="mt-5">Objectifs Spécifiques</h5>
+                </div>
+                <div class="row row-30 row-md-40 row-xl-60 justify-content-center">
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="box-icon-modern box-objective-card">
+                            <div class="box-icon-inner decorate-triangle"><span class="icon-xl linearicons-bullhorn icon-primary"></span></div>
+                            <div class="box-icon-caption">
+                                <h4>Sensibilisation</h4>
+                                <p>Sensibiliser les communautés et les décideurs aux enjeux cruciaux du développement durable.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="box-icon-modern box-objective-card">
+                            <div class="box-icon-inner decorate-circle"><span class="icon-xl linearicons-users2 icon-primary"></span></div>
+                            <div class="box-icon-caption">
+                                <h4>Renforcement des Capacités</h4>
+                                <p>Renforcer les capacités des acteurs locaux pour qu'ils jouent un rôle actif dans leur propre développement.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="box-icon-modern box-objective-card">
+                            <div class="box-icon-inner decorate-rectangle"><span class="icon-xl linearicons-share2 icon-primary"></span></div>
+                            <div class="box-icon-caption">
+                                <h4>Collaboration</h4>
+                                <p>Faciliter le partenariat entre les gouvernements, la société civile et les entreprises.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="box-icon-modern box-objective-card">
+                            <div class="box-icon-inner decorate-circle"><span class="icon-xl linearicons-sun icon-primary"></span></div>
+                            <div class="box-icon-caption">
+                                <h4>Innovation</h4>
+                                <p>Promouvoir des solutions innovantes et écologiques adaptées aux contextes locaux.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="box-icon-modern box-objective-card">
+                            <div class="box-icon-inner decorate-triangle"><span class="icon-xl linearicons-shield icon-primary"></span></div>
+                            <div class="box-icon-caption">
+                                <h4>Pérennité</h4>
+                                <p>Assurer la durabilité et l'autonomie financière de tous les projets à long terme.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="box-icon-modern box-objective-card">
+                            <div class="box-icon-inner decorate-rectangle"><span class="icon-xl linearicons-rocket icon-primary"></span></div>
+                            <div class="box-icon-caption">
+                                <h4>Croissance</h4>
+                                <p>Stimuler une croissance économique inclusive et respectueuse de l'environnement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section section-lg bg-gray-1">
+            <div class="container">
+                <div class="decorated-title wow fadeInDown">
+                    <h3 class="text-uppercase">Nos Valeurs</h3>
+                </div>
+                 <div class="row justify-content-center row-50 wow fadeIn">
+                    <div class="col-md-10 col-lg-8">
+                        <p class="big">Nos actions sont guidées par un ensemble de valeurs fondamentales qui assurent notre éthique et notre impact positif dans les communautés.</p>
+                    </div>
+                </div>
+
+                <div class="row row-30 row-md-40 row-xl-60 justify-content-center mt-4">
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="box-valeurs-float">
+                            <div class="box-icon-modern">
+                                <div class="box-icon-inner decorate-circle"><span class="icon-xl linearicons-shield-check icon-primary"></span></div>
+                                <div class="box-icon-caption">
+                                    <h4><a href="#">Intégrité</a></h4>
+                                    <p>Agir avec honnêteté, transparence et éthique dans toutes nos activités.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                         <div class="box-valeurs-float">
+                            <div class="box-icon-modern">
+                                <div class="box-icon-inner decorate-triangle"><span class="icon-xl linearicons-users icon-primary"></span></div>
+                                <div class="box-icon-caption">
+                                    <h4><a href="#">Collaboration</a></h4>
+                                    <p>Travailler en partenariat avec les communautés, organisations et gouvernements.</p>
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                         <div class="box-valeurs-float">
+                            <div class="box-icon-modern">
+                                <div class="box-icon-inner decorate-rectangle"><span class="icon-xl linearicons-heart icon-primary"></span></div>
+                                <div class="box-icon-caption">
+                                    <h4><a href="#">Respect</a></h4>
+                                    <p>Respecter les cultures, les traditions et les droits de tous les acteurs impliqués.</p>
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="box-valeurs-float">
+                            <div class="box-icon-modern">
+                                <div class="box-icon-inner decorate-circle"><span class="icon-xl linearicons-star icon-primary"></span></div>
+                                <div class="box-icon-caption">
+                                    <h4><a href="#">Excellence</a></h4>
+                                    <p>Chercher l'excellence dans l'exécution de nos projets et la qualité de notre impact.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="box-valeurs-float">
+                            <div class="box-icon-modern">
+                                <div class="box-icon-inner decorate-triangle"><span class="icon-xl linearicons-sync icon-primary"></span></div>
+                                <div class="box-icon-caption">
+                                    <h4><a href="#">Durabilité</a></h4>
+                                    <p>Garantir que nos actions et leurs bénéfices perdurent dans le temps.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="box-valeurs-float">
+                            <div class="box-icon-modern">
+                                <div class="box-icon-inner decorate-rectangle"><span class="icon-xl linearicons-earth icon-primary"></span></div>
+                                <div class="box-icon-caption">
+                                    <h4><a href="#">Universalité</a></h4>
+                                    <p>Reconnaître l'interdépendance des défis et travailler pour le bien commun global.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-lg bg-default">
+            <div class="container">
+                <div class="decorated-title wow fadeInDown">
+                    <h3 class="text-uppercase">Nos Domaines d'Interventions</h3>
+                </div>
+                <div class="row justify-content-center row-50 wow fadeIn">
+                    <div class="col-md-10 col-lg-8">
+                        <p class="big">Nous concentrons nos efforts sur des domaines clés alignés avec les Objectifs de Développement Durable pour maximiser notre impact dans les régions ciblées.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 wow fadeInUp">
+                    <div class="owl-carousel" id="domaines-slider">
+                        <div class="box-image-slide-mission">
+                            <img src="images/3.jpg" alt="Domaine : Éducation et Formation" width="970" height="350">
+                            <div class="overlay-hover"></div>
+                            <div class="box-caption-mission">
+                                <h4>Éducation et Formation</h4>
+                                <p>Accès à une éducation de qualité et renforcement des compétences professionnelles.</p>
+                            </div>
+                        </div>
+                        <div class="box-image-slide-mission">
+                            <img src="images/3.jpg" alt="Domaine : Environnement et Climat" width="970" height="350">
+                            <div class="overlay-hover"></div>
+                            <div class="box-caption-mission">
+                                <h4>Environnement et Climat</h4>
+                                <p>Promotion des pratiques durables et sensibilisation à l'adaptation climatique.</p>
+                            </div>
+                        </div>
+                         <div class="box-image-slide-mission">
+                            <img src="images/3.jpg" alt="Domaine : Santé et Bien-être" width="970" height="350">
+                            <div class="overlay-hover"></div>
+                            <div class="box-caption-mission">
+                                <h4>Santé et Bien-être</h4>
+                                <p>Amélioration des infrastructures de santé et accès aux soins essentiels pour tous.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="section footer-minimal context-dark">
+            <div class="container wow-outer">
+                <div class="wow fadeIn">
+                    <div class="row row-50 row-lg-60">
+                        <div class="col-12"><a href="index.html"><img src="images/" alt="Logo AWSD" width="207" height="51"/></a></div>
+                        <div class="col-12">
+                            <ul class="footer-minimal-nav">
+                                <li><a href="about-us.html">À propos</a></li>
+                                <li><a href="projects.html">Nos Projets</a></li>
+                                <li><a href="contacts.html">Contacts</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-12">
+                            <ul class="social-list">
+                                <li><a class="icon icon-sm icon-circle icon-circle-md icon-bg-white fa-facebook" href="#" aria-label="Facebook"></a></li>
+                                <li><a class="icon icon-sm icon-circle icon-circle-md icon-bg-white fa-instagram" href="#" aria-label="Instagram"></a></li>
+                                <li><a class="icon icon-sm icon-circle icon-circle-md icon-bg-white fa-twitter" href="#" aria-label="Twitter"></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="rights"><span>&copy;&nbsp;</span><span class="copyright-year"></span><span>&nbsp;</span><span>AWSD</span><span>.&nbsp;</span><span>Tous droits réservés.</span><span>&nbsp;</span><a href="http://www.awsd-afrique.org">www.awsd-afrique.org</a></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <div class="snackbars" id="form-output-global"></div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script src="js/core.min.js"></script>
+    <script src="js/script.js"></script> 
+    
+    <script>
+        // Initialisation de WOW.js pour les animations
+        new WOW().init();
+
+        // Utilisation d'un écouteur DOMContentLoaded pour s'assurer que jQuery est prêt et que le DOM est chargé
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifie si jQuery a été chargé avec succès avant de continuer
+            if (window.jQuery) { 
+                
+                // 1. SLIDE DU HEADER (1 élément)
+                $('#header-slider').owlCarousel({
+                    items: 1,
+                    loop: true,
+                    margin: 0,
+                    nav: false,
+                    dots: false,
+                    autoplay: true,
+                    autoplayTimeout: 5000,
+                    animateOut: 'fadeOut',
+                    animateIn: 'fadeIn'
+                });
+
+                // 2. SLIDES DE TEXTE "Qui sommes-nous ?" (1 élément + dots)
+                $('#text-slider').owlCarousel({
+                    items: 1,
+                    loop: true,
+                    margin: 10,
+                    nav: false,
+                    dots: true,
+                    autoplay: true
+                });
+
+                // 3. CARROUSELS MISSION et DOMAINES (multi-éléments)
+                $('#mission-slider, #domaines-slider').owlCarousel({
+                    loop: true,
+                    margin: 30,
+                    nav: true,
+                    dots: false,
+                    autoplay: true,
+                    responsive:{
+                        0:{ items: 1 },
+                        768:{ items: 2 },
+                        1200:{ items: 3 }
+                    }
+                });
+
+            } else {
+                console.error("Erreur: jQuery n'a pas été chargé correctement. Le carousel ne peut pas s'initialiser.");
+            }
+        });
+    </script>
+
+</body>
+</html>
